@@ -1,0 +1,47 @@
+---
+import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
+
+const { title, subTitle, url } = Astro.props;
+
+const btnTitle =
+  Astro.currentLocale === 'fr'
+    ? 'Continuer avec Github'
+    : 'Continuar con Github';
+
+interface Props {
+  title: string;
+  subTitle?: string;
+  url?: string;
+}
+---
+
+<section class="relative mx-auto max-w-[85rem] px-4 pt-10 pb-24 sm:px-6 lg:px-8">
+  <div class="pointer-events-none absolute inset-0 tech-grid-bright rounded-3xl" />
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]" />
+  <div class="relative mx-auto max-w-3xl text-center">
+    <span class="inline-block rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+      Comienza Ahora
+    </span>
+    <h2
+      class="mt-4 text-4xl leading-tight font-bold tracking-tight text-balance text-neutral-100 md:text-5xl lg:text-6xl"
+    >
+      {title}
+    </h2>
+  </div>
+  <div class="relative mx-auto mt-5 max-w-3xl text-center">
+    {
+      subTitle && (
+        <p class="text-lg text-pretty text-neutral-400">
+          {subTitle}
+        </p>
+      )
+    }
+  </div>
+  {
+    url && (
+      <div class="relative mt-8 flex justify-center gap-3">
+        <GithubBtn url={url} title={btnTitle} />
+      </div>
+    )
+  }
+</section>

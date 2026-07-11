@@ -1,0 +1,38 @@
+---
+const { aria, dataTab, id, heading, content, first } = Astro.props;
+
+interface Props {
+  dataTab: string;
+  id: string;
+  aria: string;
+  heading?: string;
+  content?: string;
+  first?: boolean;
+}
+
+const BUTTON_CLASS = 'rounded-xl p-4 text-start outline-hidden ring-blue-400 transition duration-300 hover:bg-blue-500/10 focus-visible:ring-3 hs-tab-active:bg-blue-500/10 hs-tab-active:border hs-tab-active:border-blue-500/20 md:p-5';
+---
+
+<button
+  type="button"
+  class={`${first ? 'active ' : ''}${BUTTON_CLASS}`}
+  id={id}
+  data-hs-tab={dataTab}
+  aria-controls={aria}
+  aria-selected={first ? 'true' : 'false'}
+  role="tab"
+>
+  <span class="flex">
+    <slot />
+    <span class="ms-6 grow">
+      <span
+        class="hs-tab-active:text-blue-300 block text-lg font-bold text-neutral-200"
+        >{heading}</span
+      >
+      <span
+        class="hs-tab-active:text-neutral-300 mt-1 block text-neutral-400"
+        >{content}</span
+      >
+    </span>
+  </span>
+</button>

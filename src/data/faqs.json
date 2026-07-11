@@ -1,0 +1,25 @@
+{
+  "subTitle": "Pregúntanos sobre nuestros servicios web y obtén respuestas concretas.",
+  "faqs": [
+    {
+      "question": "¿Qué tipos de servicios de desarrollo web ofrecen?",
+      "answer": "Ofrecemos una gama completa de servicios de desarrollo web que incluye sitios web personalizados, aplicaciones web, soluciones de comercio electrónico y aplicaciones web progresivas. Cada proyecto se adapta para cumplir con las necesidades y objetivos específicos de tu negocio."
+    },
+{
+      "question": "¿Cuánto tiempo se tarda en construir un sitio web?",
+      "answer": "Los plazos varían según la complejidad. Un sitio web básico generalmente toma de 2 a 4 semanas, mientras que las aplicaciones web más complejas pueden tomar de 2 a 3 meses. Proporcionaremos un cronograma detallado durante nuestra consulta inicial."
+    },
+    {
+      "question": "¿Qué tipo de soporte al cliente puedo esperar?",
+      "answer": "Todos nuestros clientes reciben soporte dedicado por correo electrónico. Con el Sitio Web Inicial, recibirás nuestro soporte estándar, mientras que el Paquete Profesional te actualiza a soporte prioritario con tiempos de respuesta más rápidos y asistencia especializada."
+    },
+    {
+      "question": "¿Ofrecen mantenimiento y actualizaciones continuas?",
+      "answer": "Sí, ofrecemos paquetes de mantenimiento para mantener tu sitio web seguro, actualizado y funcionando sin problemas. Esto incluye parches de seguridad, actualizaciones de contenido, monitoreo de rendimiento y copias de seguridad regulares."
+    },
+    {
+      "question": "¿Pueden ayudar con proyectos existentes o código heredado?",
+      "answer": "Sí, nuestras Soluciones Empresariales están diseñadas para empresas que necesitan modernizar aplicaciones existentes o mantener sistemas heredados. Proporcionamos servicios de consultoría, auditoría y migración. Contáctanos para una cotización personalizada."
+    }
+  ]
+}

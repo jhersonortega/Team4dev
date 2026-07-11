@@ -1,0 +1,17 @@
+---
+const { heading, content } = Astro.props;
+interface Props {
+  heading?: string;
+  content?: string;
+}
+---
+
+<div class="flex gap-x-5 rounded-xl border border-blue-500/10 bg-blue-500/5 p-5 transition-all duration-300 hover:border-blue-500/20 hover:bg-blue-500/10">
+  <slot />
+  <div class="grow">
+    <h3 class="text-balance text-lg font-bold text-neutral-100">
+      {heading}
+    </h3>
+    <p class="mt-1 text-pretty text-neutral-400">{content}</p>
+  </div>
+</div>

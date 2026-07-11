@@ -1,0 +1,29 @@
+{
+  "subTitle": "Posez-nous toutes vos questions sur nos services web et obtenez des réponses factuelles.",
+  "faqs": [
+    {
+      "question": "Quels types de services de développement web proposez-vous?",
+      "answer": "Nous offrons une gamme complète de services de développement web, y compris des sites web personnalisés, des applications web, des solutions e-commerce et des applications web progressives. Chaque projet est adapté à vos besoins et objectifs commerciaux spécifiques."
+    },
+    {
+      "question": "Puis-je passer du Site Web Starter au Bundle Professionnel?",
+      "answer": "Absolument ! Vous pouvez passer au Bundle Professionnel à tout moment pour accéder au développement sur mesure, au support prioritaire et aux analyses avancées. Contactez notre équipe de support pour une transition sans problème."
+    },
+    {
+      "question": "Combien de temps faut-il pour construire un site web?",
+      "answer": "Les délais varient selon la complexité. Un site web de base prend généralement 2 à 4 semaines, tandis que les applications web plus complexes peuvent prendre 2 à 3 mois. Nous fournirons un calendrier détaillé lors de notre consultation initiale."
+    },
+    {
+      "question": "À quoi puis-je m'attendre en termes de support client?",
+      "answer": "Tous nos clients bénéficient d'un support par e-mail dédié. Avec le Site Web Starter, vous recevrez notre support standard, tandis que le Bundle Professionnel vous donne accès à un support prioritaire avec des temps de réponse plus rapides."
+    },
+    {
+      "question": "Proposez-vous une maintenance et des mises à jour continues?",
+      "answer": "Oui, nous proposons des forfaits de maintenance pour garder votre site web sécurisé, à jour et performant. Cela inclut les correctifs de sécurité, les mises à jour de contenu, la surveillance des performances et les sauvegardes régulières."
+    },
+    {
+      "question": "Pouvez-vous aider avec des projets existants ou du code legacy?",
+      "answer": "Oui, nos Solutions Entreprise sont conçues pour les entreprises ayant besoin de moderniser des applications existantes ou de maintenir des systèmes legacy. Nous fournissons des services de consultation, d'audit et de migration. Contactez-nous pour un devis personnalisé."
+    }
+  ]
+}

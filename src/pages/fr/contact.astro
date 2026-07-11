@@ -1,0 +1,36 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import ContactSection from '@components/sections/misc/ContactSection.astro';
+import { SITE } from '@data/constants';
+
+const pageTitle: string = `Contact | Team4Dev`;
+const metaDescription =
+  "Vous avez un projet en tête? Contactez Team4Dev et créons ensemble la solution numérique parfaite.";
+const ogTitle = 'Contactez-nous | Team4Dev';
+---
+
+<MainLayout
+  lang="fr"
+  title={pageTitle}
+  customDescription={metaDescription}
+  customOgTitle={ogTitle}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://team4dev.com/fr/contact',
+    url: 'https://team4dev.com/fr/contact',
+    name: 'Contactez-nous | Team4Dev',
+    description:
+      "Vous avez un projet en tête? Contactez Team4Dev et créons ensemble la solution numérique parfaite.",
+    isPartOf: {
+      '@type': 'WebSite',
+      url: 'https://team4dev.com/fr',
+      name: 'Team4Dev',
+      description:
+        'Team4Dev propose des services de développement web professionnels et des solutions digitales.',
+    },
+    inLanguage: 'fr',
+  }}
+>
+  <ContactSection />
+</MainLayout>
