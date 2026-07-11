@@ -1,0 +1,15 @@
+---
+const { url } = Astro.props;
+interface Props {
+  url: string;
+}
+---
+
+<a
+  class="inline-flex h-10 w-10 items-center justify-center gap-x-2 rounded-lg border border-blue-500/10 text-sm font-bold text-neutral-400 outline-hidden ring-blue-400 transition-all duration-300 hover:border-blue-500/20 hover:bg-blue-500/10 hover:text-blue-300 focus:outline-hidden focus-visible:ring-3"
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <slot />
+</a>

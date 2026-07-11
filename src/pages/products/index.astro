@@ -1,0 +1,130 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import CardSmall from '@components/ui/cards/CardSmall.astro';
+import CardWide from '@components/ui/cards/CardWide.astro';
+import FeaturesStatsAlt from '@components/sections/features/FeaturesStatsAlt.astro';
+import TestimonialsSectionAlt from '@components/sections/testimonials/TestimonialsSectionAlt.astro';
+
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { SITE } from '@data/constants';
+
+const product: CollectionEntry<'products'>[] = (
+  await getCollection('products', ({ id }) => {
+    return id.startsWith('en/');
+  })
+).sort(
+  (a: CollectionEntry<'products'>, b: CollectionEntry<'products'>) =>
+    a.data.main.id - b.data.main.id
+);
+
+const title: string = 'Nuestro Portafolio';
+const subTitle: string =
+  'Explora nuestro portafolio de soluciones digitales, diseñadas para empresas de todos los tamaños. Cada proyecto muestra nuestro compromiso con la calidad, la innovación y el diseño centrado en el usuario.';
+
+const testimonials = [
+  {
+    content:
+      ' "Desde que nos asociamos con Team4Dev, nuestra presencia online se ha disparado. La calidad de su desarrollo web y la precisión de su diseño son simplemente incomparables. Es refrescante trabajar con una empresa que realmente entiende las demandas digitales de hoy." ',
+    author: 'Jason Clark',
+    role: 'CTO | TopBuild Tech',
+    avatarSrc:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
+    avatarAlt: 'Descripción de la imagen',
+  },
+  {
+    content:
+      ' "Como gerente de producto, siempre busco soluciones digitales de alta calidad que ayuden a hacer realidad nuestras visiones. El servicio integral de desarrollo de Team4Dev ha sido un cambio radical para nuestros proyectos, proporcionando la combinación perfecta de calidad e innovación." ',
+    author: 'Maria Gonzalez',
+    role: 'Gerente de Producto | Creative Spaces',
+    avatarSrc:
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1376&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
+    avatarAlt: 'Descripción de la imagen',
+  },
+  {
+    content:
+      ' "He liderado la transformación digital durante más de 15 años, y puedo decir sinceramente que las soluciones de Team4Dev son de las mejores que he utilizado. La calidad de su trabajo y su servicio al cliente son impecables." ',
+    author: 'Richard Kim',
+    role: 'Director Digital | WebWright',
+    avatarSrc:
+      'https://images.unsplash.com/photo-1474176857210-7287d38d27c6?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
+    avatarAlt: 'Descripción de la imagen',
+  },
+];
+
+const pageTitle: string = `Portafolio | ${SITE.title}`;
+const metaDescription =
+  'Explora nuestro portafolio de soluciones digitales, diseñadas para empresas de todos los tamaños.';
+const ogTitle = 'Portafolio Digital | Team4Dev';
+---
+
+<MainLayout
+  title={pageTitle}
+  customDescription={metaDescription}
+  customOgTitle={ogTitle}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://team4dev.com/products',
+    url: 'https://team4dev.com/products',
+    name: 'Portafolio Digital | Team4Dev',
+    description:
+      'Explora nuestro portafolio de soluciones digitales, diseñadas para empresas de todos los tamaños.',
+    isPartOf: {
+      '@type': 'WebSite',
+      url: 'https://team4dev.com',
+      name: 'Team4Dev',
+      description:
+        'Team4Dev offers professional web development and digital solutions to meet all your business needs.',
+    },
+    inLanguage: 'es-ES',
+  }}
+>
+  <div
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  >
+    <div class="mb-4 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
+      <div class="flex items-center gap-12">
+        <h1
+          class="text-2xl font-bold tracking-tight text-balance text-neutral-800 md:text-4xl md:leading-tight dark:text-neutral-200"
+        >
+          {title}
+        </h1>
+        {
+          subTitle && (
+            <p class="hidden max-w-(--breakpoint-sm) text-pretty text-neutral-600 md:block dark:text-neutral-400">
+              {subTitle}
+            </p>
+          )
+        }
+      </div>
+      <PrimaryCTA title="Historias de Clientes" url="#testimonials" noArrow={true} />
+    </div>
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
+      {
+        product.map((product, index) => {
+          const position = index % 4;
+          if (position === 0 || position === 3) {
+            return <CardSmall product={product} />;
+          } else {
+            return <CardWide product={product} />;
+          }
+        })
+      }
+    </section>
+  </div>
+  <FeaturesStatsAlt
+    title="¿Por Qué Elegir Team4Dev?"
+    subTitle="Transforma tus ideas en realidad digital con Team4Dev. Ya sea que comiences con un boceto en una servilleta o te sumerjas en una transformación digital integral, nuestras soluciones están diseñadas para ayudarte a tener éxito."
+    benefits={[
+      'Soluciones modernas y confiables para un rendimiento duradero.',
+      'Enfoques innovadores adaptados a tus necesidades digitales.',
+      'Soporte al cliente dedicado al éxito de tu proyecto.',
+    ]}
+  />
+  <TestimonialsSectionAlt
+    title="Lo Que Dicen Nuestros Clientes"
+    testimonials={testimonials}
+  />
+</MainLayout>

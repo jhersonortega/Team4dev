@@ -1,0 +1,65 @@
+---
+const { title, subTitle, partners } = Astro.props;
+
+interface Partner {
+  icon: any;
+  name?: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  subTitle?: string;
+  partners: Partner[];
+}
+
+const duplicated = [...partners, ...partners];
+const itemCount = duplicated.length;
+const duration = itemCount * 5;
+---
+
+<section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
+  <div class="mx-auto mb-10 w-full space-y-1 text-center sm:w-1/2 lg:w-1/3">
+    <h2 class="text-2xl leading-tight font-bold text-balance text-neutral-100 sm:text-3xl">
+      {title}
+    </h2>
+    {
+      subTitle && (
+        <p class="leading-tight text-pretty text-neutral-400">
+          {subTitle}
+        </p>
+      )
+    }
+  </div>
+  <div class="overflow-hidden relative z-18 mx-auto px-8 py-4">
+    <div class="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div
+        class="flex will-change-transform w-max"
+        style={`animation: carousel-scroll ${duration}000ms linear infinite`}
+      >
+        {
+          duplicated.map((partner) => (
+            <a
+              class="group flex flex-col items-center justify-center px-6 py-7 mx-4 min-w-[168px] md:min-w-[188px] rounded-xl border border-blue-500/10 bg-blue-500/5 transition-colors hover:border-blue-500/20 hover:bg-blue-500/10"
+              href={partner.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div set:html={partner.icon} />
+              <span class="mt-2 text-sm font-semibold text-neutral-500 group-hover:text-neutral-300">
+                {partner.name}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes carousel-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>

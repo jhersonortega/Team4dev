@@ -1,0 +1,38 @@
+{
+  "title": "Precios Simples y Transparentes",
+  "subTitle": "Impulsa tu negocio con los planes claros y de gran valor de Team4Dev.",
+  "badge": "Mejor valor",
+  "thirdOption": "¿Soluciones Empresariales?",
+  "btnText": "Solicitar Cotización",
+
+  "starterKit": {
+    "name": "Sitio Web Inicial",
+    "description": "Mejor opción para pequeñas empresas",
+    "price": "49",
+    "cents": ".00",
+    "billingFrequency": "USD / mensual",
+    "features": [
+      "Sitio web responsivo",
+      "Configuración SEO básica",
+      "Soporte estándar"
+    ],
+    "purchaseBtnTitle": "Comenzar",
+    "purchaseLink": "#"
+  },
+
+  "professionalToolbox": {
+    "name": "Paquete Profesional",
+    "description": "Mejor para empresas en crecimiento",
+    "price": "89",
+    "cents": ".00",
+    "billingFrequency": "USD / mensual",
+    "features": [
+      "Desarrollo web personalizado",
+      "Soporte prioritario",
+      "Analíticas e informes",
+      "Mantenimiento incluido"
+    ],
+    "purchaseBtnTitle": "Obtener Paquete Profesional",
+    "purchaseLink": "#"
+  }
+}

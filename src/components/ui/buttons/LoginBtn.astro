@@ -1,0 +1,31 @@
+---
+const { title = 'Iniciar sesión' } = Astro.props;
+
+interface Props {
+  title?: string;
+}
+
+const userSVG = `<svg
+      class="h-4 w-4 shrink-0"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+  >
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </svg>`;
+---
+
+<button
+  type="button"
+  class="flex items-center gap-x-2 text-base font-medium text-neutral-400 ring-blue-400 transition duration-300 hover:text-blue-300 focus-visible:ring-3 outline-hidden md:my-6 md:border-s md:border-blue-500/20 md:ps-6 md:text-sm"
+  data-hs-overlay="#hs-toggle-between-modals-login-modal"
+>
+  <Fragment set:html={userSVG} />
+  {title}
+</button>

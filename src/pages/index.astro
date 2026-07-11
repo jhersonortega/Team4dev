@@ -1,0 +1,135 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import ClientsSection from '@components/sections/landing/ClientsSection.astro';
+import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import FeaturesNavs from '@components/sections/features/FeaturesNavs.astro';
+import TestimonialsSection from '@components/sections/testimonials/TestimonialsSection.astro';
+import PricingSection from '@components/sections/pricing/PricingSection.astro';
+import FAQ from '@components/sections/misc/FAQ.astro';
+import AnnouncementBanner from '@components/ui/banners/AnnouncementBanner.astro';
+import heroImage from '@images/hero-image.avif';
+import faqs from '@data/faqs.json';
+import features from '@data/features.json';
+import pricing from '@data/pricing.json';
+import featureImage from '@images/enhanced_image-Photoroom.png';
+import construction from '@images/construction-image.avif';
+import tools from '@images/automated-tools.avif';
+import dashboard from '@images/dashboard-image.avif';
+import { partnersData } from '@/data/constants';
+---
+
+<MainLayout>
+  <AnnouncementBanner
+    btnId="dismiss-button"
+    btnTitle="Explora Team4Dev en GitHub"
+    url="https://github.com/Team4Dev"
+  />
+
+  <HeroSection
+    title=`Construye tu Futuro Digital con <span
+        class="text-gradient">Team4Dev</span>`
+    subTitle="Desarrollo web profesional, aplicaciones móviles y soluciones digitales adaptadas a las necesidades de tu negocio."
+    primaryBtn="Comenzar"
+    primaryBtnURL="/products"
+    secondaryBtn="Contáctanos"
+    secondaryBtnURL="/contact"
+    src={heroImage}
+    alt="Muestra de proyectos de desarrollo web de Team4Dev"
+  />
+
+  <ClientsSection
+    title="Con la confianza de líderes de la industria"
+    subTitle="Descubre la calidad que prefieren las empresas innovadoras."
+    partners={partnersData}
+  />
+
+  <FeaturesGeneral
+    title="Respondiendo a las Demandas Digitales"
+    subTitle="En Team4Dev, abordamos los desafíos únicos del panorama digital. Desde aplicaciones web de vanguardia hasta consultoría experta, estamos dedicados a ayudarte a superar obstáculos y alcanzar tus metas."
+    src={featureImage}
+    alt="Demostración de soluciones digitales de Team4Dev"
+    features={features}
+  />
+
+  <FeaturesNavs
+    title=`Personaliza las soluciones de <span class="text-gradient">Team4Dev</span> para adaptarlas perfectamente a tus necesidades digitales.`
+    tabs={[
+      {
+        heading: 'Apps Web Modernas',
+        content:
+          'Potencia tus proyectos con las aplicaciones web de vanguardia de Team4Dev. Experimenta una eficiencia mejorada con nuestras soluciones modernas y sofisticadas.',
+        svg: 'tools',
+        src: tools,
+        alt: 'Panel de aplicación web moderna en múltiples dispositivos',
+        first: true,
+      },
+      {
+        heading: 'Paneles Intuitivos',
+        content:
+          'Navega con facilidad usando los paneles intuitivos de Team4Dev. Configura y supervisa tus proyectos sin problemas, con interfaces diseñadas para una gestión de flujo de trabajo rápida y efectiva.',
+        svg: 'dashboard',
+        src: dashboard,
+        alt: 'Captura de pantalla de un panel de análisis intuitivo',
+        second: true,
+      },
+      {
+        heading: 'Funcionalidades Robustas',
+        content:
+          'Minimiza la complejidad, maximiza la productividad. Las robustas funcionalidades de Team4Dev están diseñadas para optimizar tu proceso digital, ofreciendo resultados que destacan por su excelencia.',
+        svg: 'house',
+        src: construction,
+        alt: 'Visualización de infraestructura digital y arquitectura cloud',
+      },
+    ]}
+  />
+
+  <TestimonialsSection
+    title="Acelera tus Proyectos"
+    subTitle="En Team4Dev, aseguramos un inicio rápido con configuración instantánea de proyectos. Experimenta la velocidad de la transformación digital redefinida."
+    testimonials={[
+      {
+        content:
+          'Team4Dev impulsó enormemente nuestra presencia digital. La configuración fue instantánea y sus tiempos de respuesta son fenomenales. ¡Realmente un cambio radical en el desarrollo web y el soporte digital!',
+        author: 'Samantha Ruiz',
+        role: 'Directora de Operaciones | TechBuild Inc.',
+        avatarSrc:
+          'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?q=80&w=1453&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
+      },
+    ]}
+    statistics={[
+      {
+        count: '200+',
+        description:
+          'proyectos entregados — desde startups hasta soluciones empresariales',
+      },
+      {
+        count: '35%',
+        description:
+          'aumento en la eficiencia de clientes con soluciones digitales de Team4Dev',
+      },
+      {
+        count: '98%',
+        description:
+          'tasa de satisfacción reportada por nuestros socios a largo plazo',
+      },
+      {
+        count: '2x',
+        description: '2x más rápido de comercialización usando desarrollo ágil',
+      },
+    ]}
+  />
+
+  <PricingSection pricing={pricing} />
+
+  <div id="faq">
+    <FAQ title="Preguntas<br />frecuentes" faqs={faqs} />
+  </div>
+
+  <HeroSectionAlt
+    title="Construyamos Juntos"
+    subTitle="Team4Dev es una empresa profesional de servicios web, dedicada a ofrecer soluciones digitales excepcionales."
+    url="https://github.com/Team4Dev"
+  />
+</MainLayout>

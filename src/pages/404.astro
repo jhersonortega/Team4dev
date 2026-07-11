@@ -1,0 +1,80 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Btn404 from '@components/ui/buttons/Btn404.astro';
+import { SITE } from '@data/constants';
+
+type TranslationKeys = 'en' | 'es' | 'fr';
+type Translations = {
+  [key in TranslationKeys]: {
+    pageTitle: string;
+    subTitle: string;
+    content: string;
+    btnTitle: string;
+  };
+};
+
+const defaultLang: TranslationKeys = 'es';
+const translations: Translations = {
+  es: {
+    pageTitle: `Página No Encontrada | ${SITE.title}`,
+    subTitle: '¡Ups, esta página no existe!',
+    content:
+      'No dejes que este contratiempo te frene. Volvamos a construir tu presencia digital.',
+    btnTitle: 'Volver',
+  },
+  en: {
+    pageTitle: `Página No Encontrada | ${SITE.title}`,
+    subTitle: '¡Ups, esta página no existe!',
+    content:
+      'No dejes que este contratiempo te frene. Volvamos a construir tu presencia digital.',
+    btnTitle: 'Volver',
+  },
+  fr: {
+    pageTitle: `Page Non Trouvée | ${SITE.title}`,
+    subTitle: "Oops, cette page n'existe pas!",
+    content:
+      "Ne laissez pas ce contretemps vous ralentir. Revenons à la construction de votre présence numérique.",
+    btnTitle: 'Retournez',
+  },
+};
+
+const urlPath = Astro.url.pathname;
+const langCodeMatch = urlPath.match(/^\/(en|fr)\//);
+const lang: TranslationKeys = langCodeMatch
+  ? (langCodeMatch[1] as TranslationKeys)
+  : defaultLang;
+
+const { pageTitle, subTitle, content, btnTitle } = translations[lang];
+---
+
+<MainLayout title={pageTitle}>
+  <section class="grid min-h-screen place-content-center">
+    <div class="mx-auto max-w-(--breakpoint-xl) px-4 py-8 lg:px-6 lg:py-16">
+      <div class="mx-auto max-w-(--breakpoint-sm) text-center">
+        <div class="text-7xl font-extrabold lg:text-9xl">
+          <span class="text-gradient">404</span>
+        </div>
+        <p
+          id="subtitle"
+          class="mb-4 text-3xl font-bold tracking-tight text-balance text-neutral-200 md:text-4xl"
+        >
+          {subTitle}
+        </p>
+        <p
+          id="content"
+          class="mb-4 text-lg text-pretty text-neutral-400"
+        >
+          {content}
+        </p>
+        <Btn404 title={btnTitle} id="go-back" />
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const goBackButton = document.getElementById('go-back') as HTMLButtonElement;
+  goBackButton.addEventListener('click', () => {
+    history.back();
+  });
+</script>

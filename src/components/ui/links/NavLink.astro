@@ -1,0 +1,10 @@
+---
+const { url, name } = Astro.props;
+---
+
+<a
+  href={url}
+  class="inline-block rounded-lg px-2.5 py-2 text-sm font-medium text-neutral-400 ring-blue-400 outline-hidden transition-all duration-300 hover:text-blue-300 focus-visible:ring-3"
+>
+  {name}
+</a>

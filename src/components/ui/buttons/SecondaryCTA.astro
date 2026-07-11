@@ -1,0 +1,14 @@
+---
+const { title, url } = Astro.props;
+interface Props {
+  title?: string;
+  url?: string;
+}
+---
+
+<a
+  class="inline-flex items-center justify-center gap-x-2 rounded-lg border border-neutral-700 bg-neutral-800/50 px-4 py-3 text-center text-sm font-medium text-neutral-300 outline-hidden ring-blue-400 backdrop-blur-sm transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-800 hover:text-neutral-100 focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50"
+  href={url}
+>
+  {title}
+</a>

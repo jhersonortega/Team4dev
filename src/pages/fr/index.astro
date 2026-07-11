@@ -1,0 +1,144 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import ClientsSection from '@components/sections/landing/ClientsSection.astro';
+import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import FeaturesNavs from '@components/sections/features/FeaturesNavs.astro';
+import TestimonialsSection from '@components/sections/testimonials/TestimonialsSection.astro';
+import PricingSection from '@components/sections/pricing/PricingSection.astro';
+import FAQ from '@components/sections/misc/FAQ.astro';
+import AnnouncementBanner from '@components/ui/banners/AnnouncementBanner.astro';
+import heroImage from '@images/hero-image.avif';
+import faqs from '@data/fr/faqs.json';
+import features from '@data/fr/features.json';
+import pricing from '@data/fr/pricing.json';
+import featureImage from '@images/features-image.avif';
+import construction from '@images/construction-image.avif';
+import tools from '@images/automated-tools.avif';
+import dashboard from '@images/dashboard-image.avif';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { partnersData } from '@/data/constants';
+
+const avatarSrcs: Array<string> = [
+  'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
+  'https://images.unsplash.com/photo-1531927557220-a9e23c1e4794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
+  'https://images.unsplash.com/photo-1541101767792-f9b2b1c4f127?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&&auto=format&fit=facearea&facepad=3&w=300&h=300&q=80',
+  'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
+];
+---
+
+<MainLayout lang="fr">
+  <AnnouncementBanner
+    btnId="dismiss-button"
+    btnTitle="Découvrez Team4Dev sur GitHub"
+    url="https://github.com/Team4Dev"
+  />
+
+  <HeroSection
+    title=`Construisez votre avenir numérique avec <span class="text-gradient">Team4Dev</span>`
+    subTitle="Développement web professionnel, applications mobiles et solutions digitales adaptées à vos besoins."
+    primaryBtn="Commencez à explorer"
+    primaryBtnURL={getRelativeLocaleUrl('fr', 'products')}
+    secondaryBtn="Contactez-nous"
+    secondaryBtnURL={getRelativeLocaleUrl('fr', 'contact')}
+    withReview={true}
+    avatars={avatarSrcs}
+    rating=`<span class="font-bold">4.8</span> / 5`
+    starCount={4}
+    reviews=`À partir de plus de <span class="font-bold">12,8k</span> avis`
+    src={heroImage}
+    alt="Galerie de projets web Team4Dev"
+  />
+
+  <ClientsSection
+    title="Reconnu par les leaders de l'industrie"
+    subTitle="Découvrez la qualité choisie par les entreprises innovantes."
+    partners={partnersData}
+  />
+
+  <FeaturesGeneral
+    title="Répondre aux exigences numériques"
+    subTitle="Chez Team4Dev, nous relevons les défis uniques du paysage numérique. Des applications web de pointe au conseil expert, nous sommes déterminés à vous aider à surmonter les obstacles et à atteindre vos objectifs."
+    src={featureImage}
+    alt="Solutions numériques Team4Dev"
+    features={features}
+  />
+
+  <FeaturesNavs
+    title=`Personnalisez les offres de <span class="text-gradient">Team4Dev</span> pour répondre parfaitement à vos besoins numériques.`
+    tabs={[
+      {
+        heading: 'Applications Web Modernes',
+        content:
+          "Optimisez vos projets avec les applications web de pointe de Team4Dev. Faites l'expérience d'une efficacité accrue avec nos solutions modernes et sophistiquées.",
+        svg: 'tools',
+        src: tools,
+        alt: "Tableau de bord d'application web sur plusieurs appareils",
+        first: true,
+      },
+      {
+        heading: 'Tableaux de bord intuitifs',
+        content:
+          'Naviguez facilement avec les tableaux de bord intuitifs de Team4Dev. Configurez et supervisez vos projets de manière transparente.',
+        svg: 'dashboard',
+        src: dashboard,
+        alt: "Capture d'écran d'un tableau de bord analytique intuitif",
+        second: true,
+      },
+      {
+        heading: 'Fonctionnalités robustes',
+        content:
+          'Minimisez la complexité, maximisez la productivité. Les fonctionnalités robustes de Team4Dev sont conçues pour rationaliser votre processus numérique.',
+        svg: 'house',
+        src: construction,
+        alt: "Visualisation d'infrastructure cloud et d'architecture numérique",
+      },
+    ]}
+  />
+
+  <TestimonialsSection
+    title="Accélérez vos projets"
+    subTitle="Chez Team4Dev, nous assurons un démarrage rapide avec une configuration de projet instantanée. Découvrez la vitesse de la transformation numérique redéfinie."
+    testimonials={[
+      {
+        content:
+          "Team4Dev a considérablement amélioré notre présence numérique. La configuration a été instantanée et leurs temps de réponse sont phénoménaux. Un véritable game-changer dans le développement web !",
+        author: 'Samantha Ruiz',
+        role: 'Directrice des opérations | TechBuild Inc.',
+        avatarSrc:
+          'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?q=80&w=1453&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
+      },
+    ]}
+    statistics={[
+      {
+        count: '200+',
+        description: 'projets livrés — des startups aux solutions entreprise',
+      },
+      {
+        count: '35%',
+        description: "hausse de l'efficacité des clients avec les solutions Team4Dev",
+      },
+      {
+        count: '98%',
+        description: 'taux de satisfaction client rapporté par nos partenaires',
+      },
+      {
+        count: '2x',
+        description: 'time-to-market plus rapide grâce au développement agile',
+      },
+    ]}
+  />
+
+  <PricingSection pricing={pricing} />
+
+  <div id="faq">
+    <FAQ title="Questions<br />fréquemment posées" faqs={faqs} />
+  </div>
+
+  <HeroSectionAlt
+    title="Construisons ensemble"
+    subTitle="Team4Dev est une entreprise de services web professionnels dédiée à fournir des solutions numériques exceptionnelles."
+    url="https://github.com/Team4Dev"
+  />
+</MainLayout>
